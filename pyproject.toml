@@ -1,9 +1,13 @@
 [project]
 name = "dynamic-active-takehome"
 version = "0.1.0"
-description = "Add your description here"
+description = "K-12 Math LMS Prototype with AI"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "flask>=3.1.2",
+    "flask-sqlalchemy>=3.1",
+    "flask-cors>=4.0",
+    "pyjwt>=2.8",
+    "requests>=2.31",
 ]

@@ -51,16 +51,22 @@ export const api = {
     request<any[]>(`/teacher/classes/${classId}/assignments`),
   getAssignment: (id: number) => request<any>(`/teacher/assignments/${id}`),
   getStudent: (id: number) => request<any>(`/teacher/students/${id}`),
+  getSkills: () => request<any[]>('/teacher/skills'),
 
   // Student
   getStudentAssignments: () => request<any[]>('/student/assignments'),
   getStudentAssignment: (id: number) => request<any>(`/student/assignments/${id}`),
   submitAnswer: (problemId: number, answer: string) =>
-    request<{ is_correct: boolean; correct_answer?: string }>(`/student/problems/${problemId}/submit`, {
+    request<{ is_correct: boolean; correct_answer?: string; new_mastery?: number }>(`/student/problems/${problemId}/submit`, {
       method: 'POST',
       body: JSON.stringify({ answer }),
     }),
   getProgress: () => request<any[]>('/student/progress'),
+  joinClass: (joinCode: string) =>
+    request<{ message: string; class_id: number; class_name: string }>('/student/join', {
+      method: 'POST',
+      body: JSON.stringify({ join_code: joinCode }),
+    }),
 
   // AI
   getHint: (problemId: number) =>

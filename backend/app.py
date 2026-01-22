@@ -1,5 +1,9 @@
+from pathlib import Path
+from dotenv import load_dotenv
 from flask import Flask
 from flask_cors import CORS
+
+load_dotenv(Path(__file__).parent.parent / ".env")
 
 from backend.models import db
 from backend.routes.auth import auth_bp
